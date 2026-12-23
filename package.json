@@ -3,6 +3,7 @@
   "description": "",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "author": "Nigel Marshal",
   "scripts": {
     "dev": "vite",
@@ -15,20 +16,19 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^4.28.3",
     "@vitejs/plugin-react": "^6.4.0",
-    "autoprefixer": "^10.3.1",
     "eslint": "^7.30.0",
     "eslint-config-prettier": "^8.3.0",
     "eslint-plugin-prettier": "^3.4.0",
     "eslint-plugin-react": "^7.24.0",
     "eslint-plugin-react-hooks": "^4.2.0",
     "eslint-plugin-tailwindcss": "^1.14.1",
-    "postcss": "^8.3.5",
     "prettier": "2.3.2",
-    "tailwindcss": "^2.2.4",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0",
     "vite": "^8.4.5"
   },
