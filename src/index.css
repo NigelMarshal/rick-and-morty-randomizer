@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+/* The colours and shadows of Tailwind 2, which this page was made with. Tailwind 4 has slightly different ones. */
+@theme {
+  --color-gray-100: #f3f4f6;
+  --color-gray-600: #4b5563;
+  --color-gray-900: #111827;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-pink-800: #9d174d;
+  --shadow-md: 0 4px 6px -1px #0000001a, 0 2px 4px -1px #0000000f;
+  --shadow-lg: 0 10px 15px -3px #0000001a, 0 4px 6px -2px #0000000d;
+}
+
+/* Tailwind 4 no longer gives a button the hand cursor. */
+@layer base {
+  button {
+    cursor: pointer;
+  }
+}
