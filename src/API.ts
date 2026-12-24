@@ -6,7 +6,7 @@ export interface Character {
   species: string
   type: string
   gender: string
-  origin: Object
+  origin: object
   image: string
   episode: string[]
   url: string

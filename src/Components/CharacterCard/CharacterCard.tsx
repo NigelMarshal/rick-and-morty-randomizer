@@ -9,7 +9,7 @@ type Props = {
 }
 
 const CharacterCard = ({ name, image, species, type, gender }: Props) => (
-  <div className="wrapper rounded bg-gray-100 py-10 text-gray-900 antialiased">
+  <div className="rounded bg-gray-100 py-10 text-gray-900 antialiased">
     <div>
       <img
         src={image}
