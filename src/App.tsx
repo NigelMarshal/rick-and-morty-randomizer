@@ -1,34 +1,32 @@
 import React, { useState, useEffect } from 'react'
-import { fetchCharacter, Character } from './API';
+import { fetchCharacter, Character } from './API'
 import CharacterCard from './Components/CharacterCard/CharacterCard'
 
 function App() {
-
-  const [characterData, setCharacterData] = useState<Character>({} as Character);
-  const [isLoading, setIsLoading] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const [characterData, setCharacterData] = useState<Character>({} as Character)
+  const [isLoading, setIsLoading] = useState(false)
+  const [hasError, setHasError] = useState(false)
   // An object, so a click loads again even when it draws the same number
-  const [request, setRequest] = useState({ characterId: 1 });
+  const [request, setRequest] = useState({ characterId: 1 })
 
   useEffect(() => {
     const fetchFromApi = async () => {
-      setIsLoading(true);
-      setHasError(false);
+      setIsLoading(true)
+      setHasError(false)
       try {
-        setCharacterData(await fetchCharacter(request.characterId));
+        setCharacterData(await fetchCharacter(request.characterId))
       } catch {
-        setHasError(true);
+        setHasError(true)
       } finally {
-        setIsLoading(false);
+        setIsLoading(false)
       }
     }
-    fetchFromApi();
+    fetchFromApi()
   }, [request])
 
   return (
-
-    <div className="bg-white mt-7">
-      <h1 className="text-center text-xl font-semibold leading-normal mt-0 mb-2 text-pink-800">
+    <div className="mt-7 bg-white">
+      <h1 className="mt-0 mb-2 text-center text-xl leading-normal font-semibold text-pink-800">
         Click the button to generate a random character from the show!
       </h1>
       <div className="container mx-auto max-w-screen-sm">
@@ -38,7 +36,9 @@ function App() {
           ) : (
             <>
               {hasError ? (
-                <p role="alert">Could not load a character. Please try again.</p>
+                <p role="alert">
+                  Could not load a character. Please try again.
+                </p>
               ) : (
                 <CharacterCard
                   name={characterData.name}
@@ -48,13 +48,18 @@ function App() {
                   gender={characterData.gender}
                 />
               )}
-              <button className="mt-7 animate-bounce inline-flex items-center h-10 px-5 text-indigo-100 transition-colors duration-150 bg-indigo-700 rounded-lg focus:shadow-outline hover:bg-indigo-800"
-                onClick={() => setRequest({ characterId: Math.floor(Math.random() * (671 - 1) + 1) })}>
+              <button
+                className="focus:shadow-outline mt-7 inline-flex h-10 animate-bounce items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800"
+                onClick={() =>
+                  setRequest({
+                    characterId: Math.floor(Math.random() * (671 - 1) + 1)
+                  })
+                }
+              >
                 <span>Click to randomize!</span>
               </button>
             </>
           )}
-
         </div>
       </div>
     </div>
