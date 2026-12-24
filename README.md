@@ -12,15 +12,15 @@ This is powered by Vite 8 and I used React 19 and TypeScript 6. Tailwind 4 was u
 
 You need Node 22.18 or newer. No API key is needed.
 
-```python
+```sh
 git clone https://github.com/NigelMarshal/rick-and-morty-randomizer.git
-
-cd rick-and-morty-randomizer && npm i
-
-Use "npm run dev" to start the server, then open http://localhost:5173
-
-Use "npm run build" to make the built version in "dist"
-
-Use "npm run serve" to look at the built version on http://localhost:4173
+cd rick-and-morty-randomizer
+npm i
+npm run dev
 ```
 
+Then open http://localhost:5173.
+
+- `npm run build` makes the built version in `dist`.
+- `npm run serve` shows the built version on http://localhost:4173.
+- `npm test` runs the tests and `npm run lint` checks the code.
