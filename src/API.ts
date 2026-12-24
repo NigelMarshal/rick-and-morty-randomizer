@@ -31,5 +31,9 @@ export const fetchCharacterCount = async (): Promise<number> => {
   }
 
   const { info } = await result.json()
+  if (!(info.count > 0)) {
+    throw new Error('The API gave no number of characters')
+  }
+
   return info.count
 }

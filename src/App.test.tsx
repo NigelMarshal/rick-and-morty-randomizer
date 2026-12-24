@@ -76,6 +76,21 @@ test('draws from a fixed number of characters when the API does not say how many
   expect(fetchMock).toHaveBeenLastCalledWith(`${LIST_URL}/826`)
 })
 
+test('draws from the fixed number when the answer holds no number of characters', async () => {
+  fetchMock.mockImplementation(async (url) =>
+    url === LIST_URL ? Response.json({ info: {} }) : respond(url)
+  )
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Person 1' })
+
+  vi.spyOn(Math, 'random').mockReturnValue(0.999999)
+  clickButton()
+  expect(
+    await screen.findByRole('heading', { name: 'Person 826' })
+  ).toBeTruthy()
+})
+
 test('draws the first character at random too', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0.5)
   render(<App />)
