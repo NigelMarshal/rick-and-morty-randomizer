@@ -1,3 +1,5 @@
+const CHARACTERS_URL = 'https://rickandmortyapi.com/api/character'
+
 export interface Character {
   id: number
   name: string
@@ -12,13 +14,22 @@ export interface Character {
 }
 
 export const fetchCharacter = async (id: number): Promise<Character> => {
-  const result: Response = await fetch(
-    `https://rickandmortyapi.com/api/character/${id}`
-  )
+  const result: Response = await fetch(`${CHARACTERS_URL}/${id}`)
 
   if (!result.ok) {
     throw new Error('Something went wrong!')
   }
 
   return await result.json()
+}
+
+export const fetchCharacterCount = async (): Promise<number> => {
+  const result: Response = await fetch(CHARACTERS_URL)
+
+  if (!result.ok) {
+    throw new Error('Something went wrong!')
+  }
+
+  const { info } = await result.json()
+  return info.count
 }

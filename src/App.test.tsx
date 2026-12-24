@@ -44,3 +44,41 @@ test('shows the message when the network is down', async () => {
   expect(await screen.findByRole('alert')).toBeTruthy()
   expect(screen.getByRole('button')).toBeTruthy()
 })
+
+test('draws from every character the API has, with one request per click', async () => {
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Person 1' })
+  fetchMock.mockClear()
+
+  random.mockReturnValue(0.999999)
+  clickButton()
+  await screen.findByRole('heading', { name: 'Person 900' })
+  random.mockReturnValue(0)
+  clickButton()
+  await screen.findByRole('heading', { name: 'Person 1' })
+
+  expect(fetchMock.mock.calls).toEqual([[`${LIST_URL}/900`], [`${LIST_URL}/1`]])
+})
+
+test('draws from a fixed number of characters when the API does not say how many it has', async () => {
+  fetchMock.mockImplementation(async (url) =>
+    url === LIST_URL ? new Response(null, { status: 500 }) : respond(url)
+  )
+  vi.spyOn(Math, 'random').mockReturnValue(0.999999)
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Person 826' })
+
+  clickButton()
+  await screen.findByText('Loading...')
+  await screen.findByRole('heading', { name: 'Person 826' })
+  expect(fetchMock).toHaveBeenLastCalledWith(`${LIST_URL}/826`)
+})
+
+test('draws the first character at random too', async () => {
+  vi.spyOn(Math, 'random').mockReturnValue(0.5)
+  render(<App />)
+  expect(
+    await screen.findByRole('heading', { name: 'Person 414' })
+  ).toBeTruthy()
+})

@@ -1,13 +1,28 @@
 import React, { useState, useEffect } from 'react'
-import { fetchCharacter, Character } from './API'
+import { fetchCharacter, fetchCharacterCount, Character } from './API'
 import CharacterCard from './Components/CharacterCard/CharacterCard'
+
+// Used until the API says how many characters it has, and when it does not
+const FALLBACK_CHARACTER_COUNT = 826
+
+const drawCharacterId = (characterCount: number) =>
+  Math.floor(Math.random() * characterCount) + 1
 
 function App() {
   const [characterData, setCharacterData] = useState<Character>({} as Character)
   const [isLoading, setIsLoading] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const [characterCount, setCharacterCount] = useState(FALLBACK_CHARACTER_COUNT)
   // An object, so a click loads again even when it draws the same number
-  const [request, setRequest] = useState({ characterId: 1 })
+  const [request, setRequest] = useState(() => ({
+    characterId: drawCharacterId(FALLBACK_CHARACTER_COUNT)
+  }))
+
+  useEffect(() => {
+    fetchCharacterCount()
+      .then(setCharacterCount)
+      .catch(() => {})
+  }, [])
 
   useEffect(() => {
     const fetchFromApi = async () => {
@@ -51,9 +66,7 @@ function App() {
               <button
                 className="focus:shadow-outline mt-7 inline-flex h-10 animate-bounce items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800"
                 onClick={() =>
-                  setRequest({
-                    characterId: Math.floor(Math.random() * (671 - 1) + 1)
-                  })
+                  setRequest({ characterId: drawCharacterId(characterCount) })
                 }
               >
                 <span>Click to randomize!</span>
