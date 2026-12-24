@@ -14,6 +14,8 @@ const CharacterCard = ({ name, image, species, type, gender }: Props) => (
       <img
         src={image}
         alt={`${name} image`}
+        width={300}
+        height={300}
         className="mx-auto rounded-lg object-cover object-center shadow-md"
       />
       <div className="relative mt-10 px-4  ">

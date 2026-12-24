@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
 
@@ -81,4 +82,52 @@ test('draws the first character at random too', async () => {
   expect(
     await screen.findByRole('heading', { name: 'Person 414' })
   ).toBeTruthy()
+})
+
+test('shows no empty card before the first character is there', () => {
+  // The very first draw, before any effect runs
+  const firstDraw = renderToString(<App />)
+  expect(firstDraw).toContain('Loading...')
+  expect(firstDraw).not.toContain('<img')
+})
+
+test('keeps the card, the button and its focus while the next character loads, then announces it', async () => {
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Person 1' })
+  const button = screen.getByRole('button')
+  button.focus()
+
+  random.mockReturnValue(0.999999)
+  clickButton()
+  expect(screen.getByRole('status').textContent).toBe('Loading...')
+  expect(screen.getByRole('heading', { name: 'Person 1' })).toBeTruthy()
+
+  await screen.findByRole('heading', { name: 'Person 900' })
+  expect(screen.getByRole('status').textContent).toBe(
+    'New character: Person 900'
+  )
+  expect(document.activeElement).toBe(button)
+})
+
+test('keeps the character of the last click when an older answer comes later', async () => {
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  render(<App />)
+  await screen.findByRole('heading', { name: 'Person 1' })
+
+  let answerLate = () => {}
+  fetchMock.mockImplementationOnce(
+    (url) =>
+      new Promise((resolve) => {
+        answerLate = () => resolve(respond(url))
+      })
+  )
+  random.mockReturnValue(0.5)
+  clickButton()
+  random.mockReturnValue(0.999999)
+  clickButton()
+  await screen.findByRole('heading', { name: 'Person 900' })
+
+  await act(async () => answerLate())
+  expect(screen.getByRole('heading', { name: 'Person 900' })).toBeTruthy()
 })

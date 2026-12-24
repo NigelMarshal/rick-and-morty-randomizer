@@ -9,9 +9,8 @@ const drawCharacterId = (characterCount: number) =>
   Math.floor(Math.random() * characterCount) + 1
 
 function App() {
-  const [characterData, setCharacterData] = useState<Character>({} as Character)
-  const [isLoading, setIsLoading] = useState(false)
-  const [hasError, setHasError] = useState(false)
+  const [character, setCharacter] = useState<Character | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
   const [characterCount, setCharacterCount] = useState(FALLBACK_CHARACTER_COUNT)
   // An object, so a click loads again even when it draws the same number
   const [request, setRequest] = useState(() => ({
@@ -25,19 +24,24 @@ function App() {
   }, [])
 
   useEffect(() => {
+    // A click while loading starts a new request: the answer to the older one no longer counts
+    let isLatest = true
     const fetchFromApi = async () => {
-      setIsLoading(true)
-      setHasError(false)
-      try {
-        setCharacterData(await fetchCharacter(request.characterId))
-      } catch {
-        setHasError(true)
-      } finally {
-        setIsLoading(false)
-      }
+      const result = await fetchCharacter(request.characterId).catch(() => null)
+      if (!isLatest) return
+      setCharacter(result)
+      setIsLoading(false)
     }
     fetchFromApi()
+    return () => {
+      isLatest = false
+    }
   }, [request])
+
+  const loadNextCharacter = () => {
+    setIsLoading(true)
+    setRequest({ characterId: drawCharacterId(characterCount) })
+  }
 
   return (
     <div className="mt-7 bg-white">
@@ -46,33 +50,37 @@ function App() {
       </h1>
       <div className="container mx-auto max-w-screen-sm">
         <div className="text-center">
-          {isLoading ? (
-            <p>Loading...</p>
-          ) : (
-            <>
-              {hasError ? (
-                <p role="alert">
-                  Could not load a character. Please try again.
-                </p>
-              ) : (
-                <CharacterCard
-                  name={characterData.name}
-                  image={characterData.image}
-                  species={characterData.species}
-                  type={characterData.type}
-                  gender={characterData.gender}
-                />
-              )}
-              <button
-                className="focus:shadow-outline mt-7 inline-flex h-10 animate-bounce items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800"
-                onClick={() =>
-                  setRequest({ characterId: drawCharacterId(characterCount) })
-                }
-              >
-                <span>Click to randomize!</span>
-              </button>
-            </>
-          )}
+          {/* As high as a card, so the button stays in place without one */}
+          <div className="min-h-[541px]">
+            {character && (
+              <CharacterCard
+                key={character.id}
+                name={character.name}
+                image={character.image}
+                species={character.species}
+                type={character.type}
+                gender={character.gender}
+              />
+            )}
+            {!character && !isLoading && (
+              <p role="alert">Could not load a character. Please try again.</p>
+            )}
+          </div>
+          <button
+            className="focus:shadow-outline mt-7 inline-flex h-10 animate-bounce items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800"
+            onClick={loadNextCharacter}
+          >
+            <span>Click to randomize!</span>
+          </button>
+          <p role="status" className="mt-2 h-6">
+            {isLoading
+              ? 'Loading...'
+              : character && (
+                  <span className="sr-only">
+                    New character: {character.name}
+                  </span>
+                )}
+          </p>
         </div>
       </div>
     </div>
