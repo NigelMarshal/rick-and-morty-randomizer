@@ -20,7 +20,7 @@ const CharacterCard = ({ name, image, species, type, gender }: Props) => (
       />
       <div className="relative mt-10 px-4  ">
         <div className="rounded-lg bg-white p-6 shadow-lg">
-          <h4 className="text-xl leading-tight font-semibold">{name}</h4>
+          <h2 className="text-xl leading-tight font-semibold">{name}</h2>
           <p className="font-bold text-gray-600">Species: {species}</p>
           {!type ? null : (
             <p className="font-bold text-gray-600">Type: {type}</p>
