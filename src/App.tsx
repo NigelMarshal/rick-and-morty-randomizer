@@ -67,7 +67,7 @@ function App() {
             )}
           </div>
           <button
-            className="focus:shadow-outline mt-7 inline-flex h-10 animate-bounce items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800"
+            className="focus:shadow-outline mt-7 inline-flex h-10 items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800 motion-safe:animate-bounce"
             onClick={loadNextCharacter}
           >
             <span>Click to randomize!</span>
