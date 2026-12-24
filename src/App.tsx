@@ -6,17 +6,24 @@ function App() {
 
   const [characterData, setCharacterData] = useState<Character>({} as Character);
   const [isLoading, setIsLoading] = useState(false);
-  const [characterId, setCharacterId] = useState(1);
+  const [hasError, setHasError] = useState(false);
+  // An object, so a click loads again even when it draws the same number
+  const [request, setRequest] = useState({ characterId: 1 });
 
   useEffect(() => {
     const fetchFromApi = async () => {
       setIsLoading(true);
-      const result = await fetchCharacter(characterId);
-      setIsLoading(false);
-      setCharacterData(result);
+      setHasError(false);
+      try {
+        setCharacterData(await fetchCharacter(request.characterId));
+      } catch {
+        setHasError(true);
+      } finally {
+        setIsLoading(false);
+      }
     }
     fetchFromApi();
-  }, [characterId])
+  }, [request])
 
   return (
 
@@ -30,15 +37,19 @@ function App() {
             <p>Loading...</p>
           ) : (
             <>
-              <CharacterCard
-                name={characterData.name}
-                image={characterData.image}
-                species={characterData.species}
-                type={characterData.type}
-                gender={characterData.gender}
-              />
+              {hasError ? (
+                <p role="alert">Could not load a character. Please try again.</p>
+              ) : (
+                <CharacterCard
+                  name={characterData.name}
+                  image={characterData.image}
+                  species={characterData.species}
+                  type={characterData.type}
+                  gender={characterData.gender}
+                />
+              )}
               <button className="mt-7 animate-bounce inline-flex items-center h-10 px-5 text-indigo-100 transition-colors duration-150 bg-indigo-700 rounded-lg focus:shadow-outline hover:bg-indigo-800"
-                onClick={() => setCharacterId(Math.floor(Math.random() * (671 - 1) + 1))}>
+                onClick={() => setRequest({ characterId: Math.floor(Math.random() * (671 - 1) + 1) })}>
                 <span>Click to randomize!</span>
               </button>
             </>
