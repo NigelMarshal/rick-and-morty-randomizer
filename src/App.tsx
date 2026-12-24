@@ -44,7 +44,7 @@ function App() {
   }
 
   return (
-    <div className="mt-7 bg-white">
+    <main className="mt-7 bg-white">
       <h1 className="mt-0 mb-2 text-center text-xl leading-normal font-semibold text-pink-800">
         Click the button to generate a random character from the show!
       </h1>
@@ -67,7 +67,7 @@ function App() {
             )}
           </div>
           <button
-            className="mt-7 inline-flex h-10 items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800 motion-safe:animate-bounce"
+            className="mt-7 inline-flex h-10 items-center rounded-lg bg-indigo-700 px-5 text-indigo-100 transition-colors duration-150 hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 motion-safe:animate-bounce"
             onClick={loadNextCharacter}
           >
             <span>Click to randomize!</span>
@@ -83,7 +83,7 @@ function App() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
 
