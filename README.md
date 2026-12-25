@@ -23,4 +23,3 @@ Then open http://localhost:5173.
 
 - `npm run build` makes the built version in `dist`.
 - `npm run serve` shows the built version on http://localhost:4173.
-- `npm test` runs the tests and `npm run lint` checks the code.
